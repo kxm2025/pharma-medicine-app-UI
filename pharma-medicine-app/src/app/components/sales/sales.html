@@ -1,0 +1,51 @@
+<h2>Sales Records</h2>
+
+<h3>Add Sale</h3>
+<form (ngSubmit)="onSubmit()">
+  <div>
+    <label for="medicine">Medicine:</label>
+    <select id="medicine" [(ngModel)]="newSale.medicineName" name="medicine" required>
+      <option value="">Select Medicine</option>
+      <option *ngFor="let medicine of medicines" [value]="medicine.fullName">{{ medicine.fullName }}</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="quantity">Quantity Sold:</label>
+    <input type="number" id="quantity" [(ngModel)]="newSale.quantitySold" name="quantity" required min="1">
+  </div>
+
+  <div>
+    <label for="saleDate">Sale Date:</label>
+    <input type="date" id="saleDate" [(ngModel)]="newSale.saleDate" name="saleDate" required>
+  </div>
+
+  <div>
+    <label for="salePrice">Sale Price:</label>
+    <input type="number" id="salePrice" [(ngModel)]="newSale.salePrice" name="salePrice" step="0.01" required min="0.01">
+  </div>
+
+  <button type="submit">Record Sale</button>
+</form>
+
+<p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+<h3>Sales List</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Medicine</th>
+      <th>Quantity Sold</th>
+      <th>Sale Date</th>
+      <th>Sale Price</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let sale of sales">
+      <td>{{ sale.medicineName }}</td>
+      <td>{{ sale.quantitySold }}</td>
+      <td>{{ sale.saleDate | date:'shortDate' }}</td>
+      <td>{{ sale.salePrice | number:'1.2-2' }}</td>
+    </tr>
+  </tbody>
+</table>

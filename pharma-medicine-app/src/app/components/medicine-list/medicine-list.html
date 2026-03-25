@@ -1,0 +1,30 @@
+<h2>Medicine List</h2>
+
+<div class="search-container">
+  <input type="text" [(ngModel)]="searchTerm" (input)="onSearch()" placeholder="Search by medicine name">
+</div>
+
+<div *ngIf="errorMessage" class="error-message">
+  <strong>Error:</strong> {{ errorMessage }}
+</div>
+
+<table *ngIf="filteredMedicines.length > 0">
+  <thead>
+    <tr>
+      <th>Full Name</th>
+      <th>Expiry Date</th>
+      <th>Quantity</th>
+      <th>Price</th>
+      <th>Brand</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let medicine of filteredMedicines; let i = index" [ngClass]="getRowClass(medicine)">
+      <td>{{ medicine.fullName }}</td>
+      <td>{{ medicine.expiryDate | date:'shortDate' }}</td>
+      <td>{{ medicine.quantity }}</td>
+      <td>{{ medicine.price | number:'1.2-2' }}</td>
+      <td>{{ medicine.brand }}</td>
+    </tr>
+  </tbody>
+</table>

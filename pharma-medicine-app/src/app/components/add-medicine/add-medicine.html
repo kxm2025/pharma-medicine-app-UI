@@ -1,0 +1,53 @@
+<h2>Add Medicine</h2>
+
+<div *ngIf="successMessage" class="success-message">{{ successMessage }}</div>
+<div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+
+<form #medicineForm="ngForm" (ngSubmit)="onSubmit(medicineForm)">
+  <div>
+    <label for="fullName">Full Name:</label>
+    <input type="text" id="fullName" [(ngModel)]="medicine.fullName" name="fullName" #fullName="ngModel" required>
+    <div *ngIf="fullName.invalid && (fullName.touched || fullName.dirty || medicineForm.submitted)" class="validation-error">
+      Full name is required.
+    </div>
+  </div>
+
+  <div>
+    <label for="notes">Notes:</label>
+    <textarea id="notes" [(ngModel)]="medicine.notes" name="notes"></textarea>
+  </div>
+
+  <div>
+    <label for="expiryDate">Expiry Date:</label>
+    <input type="date" id="expiryDate" [(ngModel)]="medicine.expiryDate" name="expiryDate" #expiryDate="ngModel" required>
+    <div *ngIf="expiryDate.invalid && (expiryDate.touched || expiryDate.dirty || medicineForm.submitted)" class="validation-error">
+      Expiry date is required.
+    </div>
+  </div>
+
+  <div>
+    <label for="quantity">Quantity:</label>
+    <input type="number" id="quantity" [(ngModel)]="medicine.quantity" name="quantity" #quantity="ngModel" required min="1">
+    <div *ngIf="quantity.invalid && (quantity.touched || quantity.dirty || medicineForm.submitted)" class="validation-error">
+      Quantity is required and must be at least 1.
+    </div>
+  </div>
+
+  <div>
+    <label for="price">Price:</label>
+    <input type="number" id="price" [(ngModel)]="medicine.price" name="price" #price="ngModel" step="0.01" required min="0.01">
+    <div *ngIf="price.invalid && (price.touched || price.dirty || medicineForm.submitted)" class="validation-error">
+      Price is required and must be greater than 0.
+    </div>
+  </div>
+
+  <div>
+    <label for="brand">Brand:</label>
+    <input type="text" id="brand" [(ngModel)]="medicine.brand" name="brand" #brand="ngModel" required>
+    <div *ngIf="brand.invalid && (brand.touched || brand.dirty || medicineForm.submitted)" class="validation-error">
+      Brand is required.
+    </div>
+  </div>
+
+  <button type="submit">Add Medicine</button>
+</form>
